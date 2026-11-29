@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#faf7f2">
+  <title>Community Hub — Official Telegram Channel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --bg-outer: #f4efe6;
+      --bg-card: #fffdf9;
+      --gold-primary: #9c7a4a;
+      --gold-light: #e6dac7;
+      --gold-soft: #f9f4ec;
+      --text-dark: #1e1914;
+      --text-body: #4a3f32;
+      --text-muted: #8c7b67;
+      --btn-dark: #141210;
+      --tg-blue: #229ed9;
+    }
+
+    body {
+      background: var(--bg-outer);
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 460px;
+      margin: 0 auto;
+      background: radial-gradient(circle at top, #fffefb 0%, #faf6ef 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 50px rgba(30, 25, 20, 0.08);
+      padding-bottom: 92px;
+      position: relative;
+    }
+
+    .hero {
+      padding: 1.35rem 1.25rem 1rem;
+      text-align: center;
+    }
+
+    .edu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f5efe4;
+      color: #725835;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 1.1rem;
+      border: 1px solid #e2d4be;
+      box-shadow: 0 2px 8px rgba(156, 122, 74, 0.06);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: #2e8b57;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.18);
+    }
+
+    .profile-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 0.4rem;
+    }
+
+    .profile-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #c9ab7d;
+      padding: 4px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(106, 78, 42, 0.15);
+      display: block;
+    }
+
+    .verified-tick {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: #141210;
+      color: #e6dac7;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .verified-tick svg {
+      width: 13px;
+      height: 13px;
+      fill: #d4b88c;
+    }
+
+    .profile-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-top: 6px;
+      color: #8b6b3e;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .love-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.05rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+      color: #2c2115;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+    }
+
+    .love-title span {
+      color: #8b6b3e;
+    }
+
+    .sub-charm {
+      font-size: 0.68rem;
+      color: #9e8462;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Category Pills */
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 1.1rem;
+    }
+
+    .cat-pill {
+      background: #fff;
+      border: 1px solid #e2d4be;
+      color: #6b5233;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 50px;
+      letter-spacing: 0.3px;
+    }
+
+    .message-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 1.3rem 1.15rem;
+      box-shadow: 0 14px 35px rgba(44, 36, 26, 0.05);
+      border: 1px solid #ede3d4;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c9ab7d, transparent);
+    }
+
+    .love-statement {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #8c6a3b;
+      margin-bottom: 6px;
+    }
+
+    .description-text {
+      font-size: 0.85rem;
+      color: var(--text-body);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .stats-light {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--gold-soft);
+      padding: 8px 6px;
+      border-radius: 14px;
+      margin-top: 13px;
+      border: 1px solid #efe5d6;
+    }
+
+    .stats-light span {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: #5e4627;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .cta-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .btn-classic {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 50px;
+      border: 1px solid #1b7fae;
+      background: linear-gradient(135deg, #27a7e7 0%, #1982b8 100%);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(34, 158, 217, 0.25);
+      transition: transform 0.15s;
+    }
+
+    .btn-classic svg {
+      width: 18px;
+      height: 18px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .btn-classic:active {
+      transform: scale(0.97);
+    }
+
+    .cta-micro {
+      font-size: 0.68rem;
+      color: #8c7b67;
+      margin-top: 9px;
+      font-weight: 500;
+    }
+
+    .promise-classic {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.1rem 1.15rem;
+      margin-top: 0.95rem;
+      border: 1px solid #ede3d4;
+      text-align: left;
+      box-shadow: 0 6px 20px rgba(44, 36, 26, 0.03);
+    }
+
+    .promise-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .promise-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: #3b3227;
+      font-weight: 500;
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f5efe4;
+      border: 1px solid #dfd0b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #7c5f38;
+      font-size: 0.7rem;
+    }
+
+    .promise-summary {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px dashed #e5dac9;
+      text-align: center;
+      font-size: 0.79rem;
+      color: #7c623e;
+      font-weight: 600;
+    }
+
+    footer {
+      font-size: 0.65rem;
+      text-align: center;
+      padding: 1.2rem 1.25rem 1.4rem;
+      color: #998c7c;
+      border-top: 1px solid #ede4d7;
+      background: #f7f1e7;
+    }
+
+    .advertiser-box {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #e2d5c1;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+      font-size: 0.68rem;
+      color: #5c4b37;
+    }
+
+    .advertiser-box a {
+      color: #8b6b3e;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: #7e6e5c;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .disclaimer-text {
+      font-size: 0.59rem;
+      color: #9c8f7f;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    /* MANDATORY BOTTOM BAR WITH BUTTON */
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid #e6dac7;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 999;
+      box-shadow: 0 -8px 25px rgba(20, 18, 16, 0.08);
+    }
+
+    .sticky-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .sticky-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #c9ab7d;
+      flex-shrink: 0;
+    }
+
+    .sticky-text {
+      text-align: left;
+      min-width: 0;
+    }
+
+    .sticky-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #2c2115;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.1;
+    }
+
+    .sticky-sub {
+      font-size: 0.65rem;
+      color: #7c623e;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .sticky-btn {
+      background: linear-gradient(135deg, #27a7e7 0%, #1982b8 100%);
+      color: #fff;
+      border: 1px solid #1b7fae;
+      padding: 11px 16px;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(34, 158, 217, 0.25);
+    }
+
+    .sticky-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: #ffffff;
+    }
+
+    @media (max-width: 360px) {
+      .love-title { font-size: 1.8rem; }
+      .profile-circle { width: 94px; height: 94px; }
+      .stats-light span { font-size: 0.6rem; }
+      .sticky-btn { padding: 10px 12px; font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WARNING: DO NOT USE target="_blank" ON ANY LINK OR BUTTON. ALL LINKS MUST OPEN IN THE SAME TAB. -->
+
+  <div class="container">
+    <section class="hero">
+      <div class="edu-badge">
+        <span class="badge-dot"></span>
+        Category • Verified Community Channel
+      </div>
+
+      <div>
+        <div class="profile-wrap">
+          <img
+            src="https://i.pinimg.com/1200x/b2/1b/18/b21b1877fac7109e758999c032b9dd4f.jpg"
+            alt="Channel DP"
+            class="profile-circle"
+            loading="eager"
+          >
+          <div class="verified-tick" title="Verified Channel">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-name">OFFICIAL CHANNEL HUB</div>
+      <h1 class="love-title">Curated Insights &amp; <span>Daily Updates</span></h1>
+      <div class="sub-charm">VERIFIED • ACTIVE COMMUNITY • FREE ACCESS</div>
+
+      <!-- Category Tags -->
+      <div class="category-pills">
+        <span class="cat-pill">Category 01</span>
+        <span class="cat-pill">Daily Updates</span>
+        <span class="cat-pill">VIP Community</span>
+      </div>
+
+      <div class="message-card">
+        <div class="love-statement">Instant Access • Direct Telegram Updates</div>
+        <p class="description-text">
+          Join our official Telegram channel for real-time updates, curated resources, and community announcements delivered straight to your feed.
+        </p>
+
+        <div class="stats-light">
+          <span>⚡ Instant Alerts</span>
+          <span>🛡️ Verified Hub</span>
+          <span>👥 15K+ Members</span>
+        </div>
+
+        <div class="cta-cluster">
+          <!-- WARNING: DO NOT ADD target="_blank" HERE -->
+          <a href="#join" class="btn-classic">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            Join Telegram Channel
+          </a>
+        </div>
+        <div class="cta-micro">⚡ Active Online • 100% Free to Join</div>
+      </div>
+
+      <div class="promise-classic">
+        <ul class="promise-list">
+          <li>
+            <span class="check-icon">✓</span>
+            <span>Daily Curated Posts: High-value insights every day</span>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <span>Zero Spam Policy: Only verified &amp; relevant updates</span>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <span>Direct Community Access: Instant notifications on mobile</span>
+          </li>
+        </ul>
+        <div class="promise-summary">
+          Built for clarity, speed, and an engaged community.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="advertiser-box">
+        <!-- WARNING: DO NOT ADD target="_blank" HERE -->
+        Official Channel: <a href="#join">@officialchannel_demo</a>
+      </div>
+      <div class="footer-links">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </div>
+      <div>© 2026 OFFICIAL CHANNEL HUB</div>
+      <p class="disclaimer-text">
+        <strong>Disclaimer:</strong> Demo UI preview page. All updates and resources shared inside the channel are for informational and community purposes only.
+      </p>
+    </footer>
+  </div>
+
+  <!-- STICKY BOTTOM TRAY (MANDATORY BOTTOM BUTTON - NO target="_blank") -->
+  <div class="sticky-bottom-bar" id="join">
+    <div class="sticky-info">
+      <img
+        src="https://i.pinimg.com/1200x/b2/1b/18/b21b1877fac7109e758999c032b9dd4f.jpg"
+        alt="Channel DP"
+        class="sticky-avatar"
+      >
+      <div class="sticky-text">
+        <div class="sticky-title">Official Channel</div>
+        <div class="sticky-sub">Category • Free Access</div>
+      </div>
+    </div>
+    <!-- WARNING: DO NOT ADD target="_blank" HERE -->
+    <a href="#join" class="sticky-btn">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+      Join Telegram Channel
+    </a>
+  </div>
+
+</body>
+</html>
