@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R.WOMEN — Connect & Opportunities</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Real Job New's — Official Telegram Community</title>
 
   <!-- Meta Pixel Code -->
   <script>
@@ -25,64 +25,472 @@
   <!-- End Meta Pixel Code -->
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    :root {
+      --bg-dark: #070b14;
+      --card-bg: rgba(18, 25, 43, 0.85);
+      --border-light: rgba(255, 255, 255, 0.09);
+      --tg-blue: #24A1DE;
+      --tg-blue-glow: rgba(36, 161, 222, 0.45);
+      --accent-green: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      background: #0f172a;
-      color: #f8fafc;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(36, 161, 222, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.75);
+      animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cover Banner */
+    .cover-wrapper {
+      position: relative;
+      height: 145px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.85);
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(7, 11, 20, 0.15) 0%, rgba(18, 25, 43, 1) 100%);
+    }
+
+    .live-pill {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(7, 11, 20, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseGreen 1.8s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Profile Section */
+    .profile-section {
+      padding: 0 22px 24px;
+      text-align: center;
+      position: relative;
+      margin-top: -54px;
+    }
+
+    .dp-ring {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 3.5px;
+      background: linear-gradient(135deg, #38bdf8, #24A1DE, #10b981);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .dp-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #12192b;
+      display: block;
+    }
+
+    .title-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
+      gap: 6px;
+      margin-bottom: 4px;
     }
-    .card {
-      background: #1e293b;
-      border-radius: 20px;
-      padding: 36px 28px;
-      max-width: 400px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+
+    h1 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
     }
-    .avatar {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #38bdf8;
+
+    .verified-badge {
+      width: 20px;
+      height: 20px;
+      fill: #38bdf8;
+      flex-shrink: 0;
+    }
+
+    .handle {
+      font-size: 0.82rem;
+      color: #38bdf8;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 10px 6px;
       margin-bottom: 16px;
     }
-    h1 { font-size: 1.5rem; margin-bottom: 8px; letter-spacing: 0.5px; }
-    p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; margin-bottom: 24px; }
-    .btn {
-      display: inline-block;
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-item:not(:last-child) {
+      border-right: 1px solid var(--border-light);
+    }
+
+    .stat-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stat-lbl {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+    }
+
+    .bio {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* Gallery Strip (Uses all 4 images cleanly) */
+    .preview-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .media-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .media-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .media-thumb img {
       width: 100%;
-      padding: 15px 20px;
-      background: #24A1DE;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .media-thumb:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Perks List */
+    .perks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .perk-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .perk-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(36, 161, 222, 0.16);
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* High-Converting CTA Button */
+    .cta-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #29b6f6 0%, #1d8ec4 100%);
       color: #ffffff;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.02rem;
       text-decoration: none;
-      border-radius: 12px;
-      transition: transform 0.15s ease, background 0.15s ease;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px var(--tg-blue-glow);
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .btn:hover { background: #1d8ec4; transform: translateY(-2px); }
-    .subtext { display: block; margin-top: 12px; font-size: 0.78rem; color: #94a3b8; }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Shimmer animation across button */
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+      );
+      animation: shimmer 2.8s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      45% { left: 140%; }
+      100% { left: 140%; }
+    }
+
+    .tg-icon {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
+    }
+
+    /* Social Proof Footer */
+    .trust-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .mini-avatars {
+      display: flex;
+    }
+
+    .mini-avatars img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #12192b;
+      margin-left: -6px;
+    }
+
+    .mini-avatars img:first-child {
+      margin-left: 0;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img class="avatar" src="https://i.pinimg.com/736x/79/ea/d4/79ead44f561675980d60b1881a01a336.jpg" alt="R.WOMEN" />
-    <h1>R.WOMEN</h1>
-    <p>Looking for fun connections &amp; exclusive job-sharing opportunities. Join our private community below.</p>
-    <a href="https://t.me/+JwYrDmJZ-_JiZGZl" class="btn" id="tg-btn">Join Telegram Channel</a>
-    <span class="subtext">Free access • Instant invite</span>
-  </div>
+
+  <main class="app-container">
+    <!-- Cover Image -->
+    <div class="cover-wrapper">
+      <img
+        class="cover-img"
+        src="https://i.pinimg.com/736x/a9/53/00/a953005dff6ad4834371fc1959c52f8b.jpg"
+        alt="Real Job New's Cover"
+      />
+      <div class="cover-overlay"></div>
+      <div class="live-pill">
+        <span class="pulse-dot"></span>
+        <span>1,420+ Online Now</span>
+      </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="profile-section">
+      <!-- DP Image -->
+      <div class="dp-ring">
+        <img
+          class="dp-img"
+          src="https://i.pinimg.com/736x/a6/3d/11/a63d1177cf3a658e5a59cdffaa4d040b.jpg"
+          alt="Real Job New's Profile"
+        />
+      </div>
+
+      <div class="title-row">
+        <h1>Real Job New's</h1>
+        <svg class="verified-badge" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2L14.8 4.2L18.4 3.8L19.4 7.3L22.5 9.2L21.3 12.6L22.5 16L19.4 17.9L18.4 21.4L14.8 21L12 23.2L9.2 21L5.6 21.4L4.6 17.9L1.5 16L2.7 12.6L1.5 9.2L4.6 7.3L5.6 3.8L9.2 4.2L12 2ZM10.4 16.2L17.2 9.4L15.8 8L10.4 13.4L8.2 11.2L6.8 12.6L10.4 16.2Z"/>
+        </svg>
+      </div>
+      <div class="handle">@RealJobNews_Official • Verified Channel</div>
+
+      <!-- Key Metrics -->
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-val">48.5K+</span>
+          <span class="stat-lbl">Members</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val">Daily</span>
+          <span class="stat-lbl">Updates</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val">100%</span>
+          <span class="stat-lbl">Free Entry</span>
+        </div>
+      </div>
+
+      <p class="bio">
+        Daily verified work-from-home alerts, private job-sharing openings &amp; instant direct hiring updates. Tap below to get inside before link expires.
+      </p>
+
+      <!-- Community Media Preview (All 4 images showcased) -->
+      <div class="preview-label">Inside the Community</div>
+      <div class="media-strip">
+        <div class="media-thumb">
+          <img src="https://i.pinimg.com/736x/a6/3d/11/a63d1177cf3a658e5a59cdffaa4d040b.jpg" alt="Update 1" />
+        </div>
+        <div class="media-thumb">
+          <img src="https://i.pinimg.com/736x/75/76/55/7576552e66f03eea9764ce22459b87b6.jpg" alt="Update 2" />
+        </div>
+        <div class="media-thumb">
+          <img src="https://i.pinimg.com/736x/a9/53/00/a953005dff6ad4834371fc1959c52f8b.jpg" alt="Update 3" />
+        </div>
+        <div class="media-thumb">
+          <img src="https://i.pinimg.com/736x/8e/bd/aa/8ebdaac9694b3a18d5a941ae8e42edec.jpg" alt="Update 4" />
+        </div>
+      </div>
+
+      <!-- Quick Value Points -->
+      <div class="perks">
+        <div class="perk-row">
+          <span class="perk-icon">✓</span>
+          <span>Instant alerts for remote &amp; flexible roles</span>
+        </div>
+        <div class="perk-row">
+          <span class="perk-icon">✓</span>
+          <span>Direct HR links — zero middleman fees</span>
+        </div>
+      </div>
+
+      <!-- Primary CTA -->
+      <a href="https://t.me/+JwYrDmJZ-_JiZGZl" class="cta-btn" id="tg-btn">
+        <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>Join Telegram Channel Free</span>
+      </a>
+
+      <!-- Trust Indicator -->
+      <div class="trust-footer">
+        <div class="mini-avatars">
+          <img src="https://i.pinimg.com/736x/75/76/55/7576552e66f03eea9764ce22459b87b6.jpg" alt="" />
+          <img src="https://i.pinimg.com/736x/8e/bd/aa/8ebdaac9694b3a18d5a941ae8e42edec.jpg" alt="" />
+          <img src="https://i.pinimg.com/736x/a6/3d/11/a63d1177cf3a658e5a59cdffaa4d040b.jpg" alt="" />
+        </div>
+        <span>312 people joined in the last hour</span>
+      </div>
+    </div>
+  </main>
 
   <script>
     document.getElementById('tg-btn').addEventListener('click', function(e) {
       e.preventDefault();
       var targetUrl = this.href;
+      this.querySelector('span').textContent = 'Opening Telegram...';
       if (typeof fbq === 'function') {
         fbq('track', 'Lead');
       }
