@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1008399958337713');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1008399958337713&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>THE GOAL GETTER⚽️📈 | VIP Telegram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #05070a;
+      --surface: #0c1017;
+      --gold: #d4af37;
+      --gold-bright: #f7e49e;
+      --gold-dark: #99741a;
+      --border: rgba(212, 175, 55, 0.22);
+      --text: #f8fafc;
+      --muted: #8e9aaf;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
+        linear-gradient(180deg, #070a0f 0%, #030406 100%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 18px calc(96px + env(safe-area-inset-bottom, 0px)) 18px;
+      overflow-x: hidden;
+    }
+
+    .main-canvas {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Heavy Crest / Avatar */
+    .crest-container {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .crest-ring {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0%, var(--gold) 25%, transparent 50%, var(--gold-bright) 75%, transparent 100%);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      animation: spinRing 12s linear infinite;
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .crest-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 0 32px rgba(212, 175, 55, 0.28), inset 0 0 12px rgba(0, 0, 0, 0.6);
+      background: #111;
+    }
+
+    /* Live Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.04));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75); }
+      70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    /* Metallic Typography */
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      background: linear-gradient(180deg, #ffffff 15%, var(--gold-bright) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 6px 24px rgba(212, 175, 55, 0.18);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      width: 72%;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+    }
+
+    .divider-symbol {
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    .narrative {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding: 0 6px;
+      font-weight: 500;
+    }
+
+    /* Heavy Ledger Stats Card */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      padding: 16px 0;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #111722 0%, #090d14 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .ledger-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .ledger-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 14%;
+      height: 72%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.25), transparent);
+    }
+
+    .ledger-num {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.5px;
+    }
+
+    .ledger-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* CTA Wrapper */
+    .mid-cta-wrapper {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .cta-anchor {
+      text-decoration: none;
+      display: block;
+      width: 100%;
+    }
+
+    /* Heavy Metallic Gold Button */
+    .gold-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 54px;
+      background: linear-gradient(135deg, #f3dc8c 0%, #d4af37 48%, #a67c1e 100%);
+      border: 1px solid #fff0b8;
+      border-radius: 12px;
+      color: #090b0f;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .gold-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-25deg);
+      animation: shine 3.2s infinite;
+    }
+
+    @keyframes shine {
+      0%, 75% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .gold-btn:active {
+      transform: scale(0.97);
+      filter: brightness(0.92);
+    }
+
+    .gold-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: #090b0f;
+      flex-shrink: 0;
+    }
+
+    /* Heavy Feature Cards */
+    .creeds {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .creed-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      background: linear-gradient(180deg, #10151f 0%, #0a0e15 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-left: 2.5px solid var(--gold);
+      border-radius: 12px;
+      font-size: 13px;
+      color: #e6edf7;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .creed-icon {
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .seal-footer {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #627084;
+      margin-bottom: 8px;
+    }
+
+    /* Fixed Floating Bottom Bar */
+    .floating-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px)) 18px;
+      background: rgba(5, 7, 10, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      display: flex;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .bar-inner {
+      width: 100%;
+      max-width: 420px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-canvas">
+    <!-- Crest -->
+    <div class="crest-container">
+      <div class="crest-ring"></div>
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/13184094/6ab9c9ee8a2853.74117277_photo_2026-09-13_12-33-24.jpg" alt="THE GOAL GETTER DP" class="crest-img" loading="eager" decoding="async">
+    </div>
+
+    <!-- Status & Title -->
+    <div class="status-pill">
+      <span class="live-dot"></span>
+      VIP PREDICTIONS ACTIVE
+    </div>
+
+    <h1>THE GOAL GETTER⚽️📈</h1>
+    
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-symbol">✦</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="narrative">
+      Premier destination for high-conviction football market analysis, verified odds, and statistical match insights.
+    </p>
+
+    <!-- Ledger Stats -->
+    <div class="ledger-grid">
+      <div class="ledger-item">
+        <span class="ledger-num">89.4%</span>
+        <span class="ledger-label">Win Rate</span>
+      </div>
+      <div class="ledger-item">
+        <span class="ledger-num">Daily</span>
+        <span class="ledger-label">Signals</span>
+      </div>
+      <div class="ledger-item">
+        <span class="ledger-num">Free</span>
+        <span class="ledger-label">Access</span>
+      </div>
+    </div>
+
+    <!-- Primary Mid CTA -->
+    <div class="mid-cta-wrapper">
+      <a href="https://t.me/+ohN1W-fYokBjMjc9" target="_blank" rel="noopener noreferrer" class="cta-anchor">
+        <button class="gold-btn" type="button">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.536-.196 1.006.128.83.942z"/>
+          </svg>
+          JOIN TELEGRAM CHANNEL
+        </button>
+      </a>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="creeds">
+      <div class="creed-row">
+        <span class="creed-icon">🎯</span>
+        <span>In-depth Match Breakdowns & Previews</span>
+      </div>
+      <div class="creed-row">
+        <span class="creed-icon">📊</span>
+        <span>High-Accuracy Statistical Projections</span>
+      </div>
+      <div class="creed-row">
+        <span class="creed-icon">⚡</span>
+        <span>Instant Telegram Live Alerts & In-Play</span>
+      </div>
+    </div>
+
+    <div class="seal-footer">Join 100% free • No spam • Instant access</div>
+  </div>
+
+  <!-- Fixed Floating Bottom Bar -->
+  <div class="floating-bar">
+    <div class="bar-inner">
+      <a href="https://t.me/+ohN1W-fYokBjMjc9" target="_blank" rel="noopener noreferrer" class="cta-anchor">
+        <button class="gold-btn" type="button">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.536-.196 1.006.128.83.942z"/>
+          </svg>
+          ENTER VIP CHANNEL
+        </button>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
