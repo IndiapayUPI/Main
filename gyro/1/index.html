@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gyro Graph + 4s Return Tester</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
+      color: #f1f5f9;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100dvh;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+    .title { font-size: 15px; font-weight: 700; color: #38bdf8; }
+    .clock { font-size: 14px; font-weight: 700; color: #fde047; font-variant-numeric: tabular-nums; }
+
+    /* Graph Card */
+    .graph-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .graph-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    .graph-top b { color: #38bdf8; }
+    canvas {
+      width: 100%;
+      height: 190px;
+      display: block;
+      background: #020617;
+      border-radius: 8px;
+    }
+
+    /* Status Box */
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: #1e293b;
+      border: 1px solid #334155;
+      text-align: center;
+      line-height: 1.45;
+    }
+    .status-box.success {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    .status-box.fail {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+    .status-box.waiting {
+      background: rgba(250, 204, 21, 0.14);
+      border-color: #eab308;
+      color: #fde047;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      flex: 1;
+      padding: 14px 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-tg { background: #2481cc; }
+    .btn-gyro { background: #0f766e; }
+    .btn-reset { background: #334155; font-size: 12.5px; padding: 10px; }
+
+    /* Log Box */
+    .logs {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+      max-height: 150px;
+      overflow-y: auto;
+      font-family: monospace;
+    }
+    .logs div {
+      padding: 4px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+    .logs div:last-child { border-bottom: none; }
+    .log-ok { color: #34d399; }
+    .log-warn { color: #fbbf24; }
+    .log-err { color: #f87171; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="title">Gyro + 4s Return Lab</div>
+      <div class="clock" id="liveClock">--:--:--</div>
+    </div>
+
+    <div class="graph-card">
+      <div class="graph-top">
+        <span>Angle: <b id="betaVal">0.0°</b> (Beta)</span>
+        <span>Away Jump: <b id="lastJump">0.0s</b></span>
+      </div>
+      <canvas id="gyroCanvas"></canvas>
+    </div>
+
+    <div class="status-box" id="statusBox">
+      Ready: Pehle Telegram button dabakar channel par jayein, phir 4 sec baad wapas aakar check karein.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-gyro" id="gyroBtn" type="button">Start Gyro (iOS)</button>
+      <button class="btn btn-tg" id="tgBtn" type="button">Test Telegram Join</button>
+    </div>
+
+    <button class="btn btn-reset" id="resetBtn" type="button">Reset LocalStorage &amp; Logs</button>
+
+    <div class="logs" id="logBox">
+      <div>[System] Waiting for gyro &amp; click...</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('gyroCanvas');
+      const ctx = canvas.getContext('2d');
+      const liveClock = document.getElementById('liveClock');
+      const betaVal = document.getElementById('betaVal');
+      const lastJump = document.getElementById('lastJump');
+      const statusBox = document.getElementById('statusBox');
+      const gyroBtn = document.getElementById('gyroBtn');
+      const tgBtn = document.getElementById('tgBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const logBox = document.getElementById('logBox');
+
+      const inviteHash = 'Nv6xuRNs9UM2NDg9';
+      const tgAppUrl = 'tg://join?invite=' + inviteHash;
+      const tgWebUrl = 'https://telegram.dog/+' + inviteHash;
+
+      const STORAGE_KEY = 'stumps_gyro_test_state';
+      const REQUIRED_SECONDS = 4;
+
+      let currentBeta = 0;
+      let gyroActive = false;
+      let points = []; // { time, beta, isJump, jumpSec }
+      const MAX_POINTS = 100;
+      let lastTickTime = Date.now();
+
+      function formatTime(ts) {
+        const d = new Date(ts);
+        return d.toTimeString().split(' ')[0];
+      }
+
+      function addLog(msg, type = '') {
+        const div = document.createElement('div');
+        div.className = type;
+        div.textContent = `[${formatTime(Date.now())}] ${msg}`;
+        logBox.prepend(div);
+      }
+
+      function setStatus(msg, cls = '') {
+        statusBox.className = 'status-box ' + cls;
+        statusBox.textContent = msg;
+      }
+
+      // High-DPI Canvas Setup
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * window.devicePixelRatio;
+        canvas.height = rect.height * window.devicePixelRatio;
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // Gyroscope Listener
+      function handleOrientation(e) {
+        if (e.beta === null || e.beta === undefined) return;
+        currentBeta = e.beta;
+        betaVal.textContent = currentBeta.toFixed(1) + '°';
+        gyroActive = true;
+      }
+
+      function startGyro() {
+        if (typeof DeviceOrientationEvent !== 'undefined' &&
+            typeof DeviceOrientationEvent.requestPermission === 'function') {
+          DeviceOrientationEvent.requestPermission()
+            .then(res => {
+              if (res === 'granted') {
+                window.addEventListener('deviceorientation', handleOrientation);
+                gyroBtn.textContent = 'Gyro Active';
+                addLog('iOS Gyro permission granted', 'log-ok');
+              } else {
+                addLog('iOS Gyro permission denied', 'log-err');
+              }
+            })
+            .catch(err => addLog('Gyro error: ' + err.message, 'log-err'));
+        } else if ('DeviceOrientationEvent' in window) {
+          window.addEventListener('deviceorientation', handleOrientation);
+          gyroBtn.textContent = 'Gyro Active';
+          addLog('Android/Web Gyro started', 'log-ok');
+        } else {
+          addLog('Gyro not supported on this device', 'log-err');
+        }
+      }
+
+      // Auto-start on Android
+      if (typeof DeviceOrientationEvent !== 'undefined' &&
+          typeof DeviceOrientationEvent.requestPermission !== 'function') {
+        startGyro();
+      }
+      gyroBtn.addEventListener('click', startGyro);
+
+      // Draw Live Time-Clock + Gyro Graph
+      function drawGraph() {
+        const w = canvas.getBoundingClientRect().width;
+        const h = canvas.getBoundingClientRect().height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Grid lines (Beta: -90 to +180)
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1;
+        for (let i = 1; i <= 3; i++) {
+          const y = (h / 4) * i;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        // 30° - 55° Curious Zone Band
+        const y55 = mapBetaToY(55, h);
+        const y30 = mapBetaToY(30, h);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.12)';
+        ctx.fillRect(0, y55, w, y30 - y55);
+
+        if (points.length < 2) return;
+
+        // Plot Gyro Line
+        ctx.beginPath();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.2;
+
+        const stepX = w / (MAX_POINTS - 1);
+        points.forEach((pt, idx) => {
+          const x = idx * stepX;
+          const y = mapBetaToY(pt.beta, h);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Draw Tab-Jump Vertical Markers
+        points.forEach((pt, idx) => {
+          if (pt.isJump) {
+            const x = idx * stepX;
+            ctx.strokeStyle = pt.jumpSec >= REQUIRED_SECONDS ? '#10b981' : '#ef4444';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, h);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = pt.jumpSec >= REQUIRED_SECONDS ? '#6ee7b7' : '#fca5a5';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.fillText(`+${pt.jumpSec.toFixed(1)}s`, Math.max(4, x - 22), 16);
+          }
+        });
+
+        // Time Clock Labels on X-axis
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px monospace';
+        if (points.length > 0) {
+          ctx.fillText(formatTime(points[0].time), 6, h - 6);
+          ctx.fillText(formatTime(points[points.length - 1].time), w - 56, h - 6);
+        }
+      }
+
+      function mapBetaToY(beta, h) {
+        // Clamp between -45 and 135 for clear visual movement
+        const minB = -45, maxB = 135;
+        const clamped = Math.max(minB, Math.min(maxB, beta));
+        const ratio = (clamped - minB) / (maxB - minB);
+        return h - ratio * (h - 24) - 12;
+      }
+
+      // Tick every 250ms
+      setInterval(() => {
+        const now = Date.now();
+        liveClock.textContent = formatTime(now);
+
+        const gapSec = (now - lastTickTime) / 1000;
+        const isJump = gapSec >= 1.5; // Tab was hidden / frozen
+
+        if (isJump) {
+          lastJump.textContent = gapSec.toFixed(1) + 's';
+          addLog(`Graph Jump detected: User away for ${gapSec.toFixed(1)}s`, 'log-warn');
+        }
+
+        points.push({
+          time: now,
+          beta: currentBeta,
+          isJump: isJump,
+          jumpSec: gapSec
+        });
+        if (points.length > MAX_POINTS) points.shift();
+
+        lastTickTime = now;
+        drawGraph();
+      }, 250);
+
+      // 1st Click: Save timestamp to localStorage & Open Telegram
+      tgBtn.addEventListener('click', () => {
+        const state = {
+          clickedAt: Date.now(),
+          betaAtClick: Number(currentBeta.toFixed(1)),
+          pending: true
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+        setStatus('Telegram open ho raha hai... 4 sec baad wapas aayein!', 'waiting');
+        addLog(`1st Click saved in localStorage (Beta: ${state.betaAtClick}°)`, 'log-warn');
+
+        // Try Telegram App first, fallback to web link
+        window.location.href = tgAppUrl;
+        setTimeout(() => {
+          if (!document.hidden) {
+            window.open(tgWebUrl, '_blank', 'noopener,noreferrer');
+          }
+        }, 800);
+      });
+
+      // Check when user returns to tab
+      function checkReturnFromTelegram() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+
+        let state;
+        try { state = JSON.parse(raw); } catch (e) { return; }
+        if (!state.pending) return;
+
+        const elapsedSec = (Date.now() - state.clickedAt) / 1000;
+        lastJump.textContent = elapsedSec.toFixed(1) + 's';
+
+        // Mark pending = false so it doesn't fire twice
+        state.pending = false;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+        if (elapsedSec >= REQUIRED_SECONDS) {
+          setStatus(`+1 SUBSCRIBER TRACKED! User ${elapsedSec.toFixed(1)}s baad wapas aaya → Meta Pixel Lead Fired.`, 'success');
+          addLog(`SUCCESS: Returned after ${elapsedSec.toFixed(1)}s → Meta +1 Triggered!`, 'log-ok');
+        } else {
+          setStatus(`NOT TRACKED: User sirf ${elapsedSec.toFixed(1)}s me wapas aa gaya (4s chahiye).`, 'fail');
+          addLog(`REJECTED: Returned too fast (${elapsedSec.toFixed(1)}s)`, 'log-err');
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          checkReturnFromTelegram();
+        }
+      });
+
+      window.addEventListener('focus', checkReturnFromTelegram);
+
+      // Reset Button
+      resetBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        points = [];
+        lastJump.textContent = '0.0s';
+        setStatus('Reset complete. Dobara test kar sakte hain.');
+        logBox.innerHTML = '<div>[System] LocalStorage &amp; Graph cleared.</div>';
+      });
+    })();
+  </script>
+</body>
+</html>
