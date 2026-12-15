@@ -2,16 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>STUMPS ~ | Official Telegram</title>
 
-  <!-- Fast Loading: DNS Prefetch & Preconnect -->
+  <!-- Fast Loading -->
   <link rel="dns-prefetch" href="https://telegram.dog">
   <link rel="preconnect" href="https://telegram.dog" crossorigin>
   <link rel="preconnect" href="https://d1yei2z3i6k35z.cloudfront.net" crossorigin>
-  <link rel="dns-prefetch" href="https://connect.facebook.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@700&display=swap" rel="stylesheet">
 
-  <!-- Meta Pixel Code (Non-Blocking Async) -->
+  <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -30,401 +32,212 @@
   <!-- End Meta Pixel Code -->
 
   <style>
-    :root {
-      --bg: #050a08;
-      --surface: rgba(16, 185, 129, 0.04);
-      --accent: #10b981;
-      --accent-bright: #34d399;
-      --accent-glow: rgba(16, 185, 129, 0.25);
-      --border-line: rgba(16, 185, 129, 0.18);
-      --text-main: #f3f7f5;
-      --text-muted: #8fa69b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: var(--bg);
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14) 0%, transparent 65%),
-        linear-gradient(180deg, #060d0a 0%, #030605 100%);
-      color: var(--text-main);
-      /* Instant System Fonts for Zero-Latency Render */
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
+      background: #000;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #fff;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 28px 18px calc(92px + env(safe-area-inset-bottom, 0px)) 18px;
-      text-rendering: optimizeSpeed;
-    }
-
-    .main-canvas {
-      width: 100%;
-      max-width: 410px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      animation: fadeUp 0.35s ease-out forwards;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Crest / Avatar */
-    .crest-container {
-      position: relative;
-      width: 100px;
-      height: 100px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
+      min-height: 100vh;
     }
-
-    .crest-ring {
-      position: absolute;
-      inset: -4px;
+    .wrap {
+      max-width: 420px;
+      width: 100%;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .logo {
+      width: 130px;
+      height: 130px;
       border-radius: 50%;
-      border: 1.5px dashed rgba(52, 211, 153, 0.55);
-      animation: spinRing 18s linear infinite;
-      will-change: transform;
+      margin: 0 auto 18px;
+      overflow: hidden;
+      border: 3px solid #2a2a2a;
+      background: #111;
     }
-
-    @keyframes spinRing {
-      to { transform: rotate(360deg); }
-    }
-
-    .crest-img {
+    .logo img {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
       object-fit: cover;
       display: block;
-      border: 2px solid var(--accent-bright);
-      box-shadow: 0 8px 28px var(--accent-glow);
-      background-color: #0d1f18;
     }
-
-    /* Live Pill */
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 11px;
+    .title {
+      font-family: 'Amaranth', sans-serif;
+      font-size: 34px;
+      line-height: 1.18;
       font-weight: 700;
-      color: var(--accent-bright);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      background: var(--accent-bright);
-      border-radius: 50%;
-      animation: pulse 1.6s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-      70% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-    }
-
-    /* Title */
-    h1 {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #ffffff;
-      line-height: 1.25;
-      margin-bottom: 12px;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      width: 65%;
-    }
-
-    .divider-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.4), transparent);
-    }
-
-    .divider-symbol {
-      color: var(--accent-bright);
-      font-size: 11px;
-    }
-
-    .narrative {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      padding: 0 8px;
-    }
-
-    /* Stats Strip */
-    .ledger-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      width: 100%;
-      border: 1px solid var(--border-line);
-      padding: 14px 0;
-      margin-bottom: 20px;
-      background: var(--surface);
-      border-radius: 14px;
-    }
-
-    .ledger-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-
-    .ledger-item:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: 15%;
-      height: 70%;
-      width: 1px;
-      background: var(--border-line);
-    }
-
-    .ledger-num {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--accent-bright);
-    }
-
-    .ledger-label {
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    /* Primary CTA Wrapper */
-    .mid-cta-wrapper {
-      width: 100%;
-      margin-bottom: 20px;
-    }
-
-    .cta-anchor {
-      text-decoration: none;
-      display: block;
-      width: 100%;
-    }
-
-    .emerald-btn {
-      width: 100%;
-      height: 52px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      border: none;
-      border-radius: 13px;
-      color: #03140d;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.32);
-      transition: transform 0.12s ease, filter 0.12s ease;
-    }
-
-    .emerald-btn:active {
-      transform: scale(0.97);
-      filter: brightness(0.92);
-    }
-
-    .emerald-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: #03140d;
-    }
-
-    /* Feature Rows */
-    .creeds {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: linear-gradient(90deg, #DDD4FF, #FFCDDA, #FFFFFF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 18px;
-      text-align: left;
+    }
+    .desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #e5e5e5;
+      margin-bottom: 22px;
+    }
+    .arrow {
+      font-size: 16px;
+      margin: 18px 0;
+      color: #bbb;
     }
 
-    .creed-row {
+    /* Verified Status Bar (Hidden initially) */
+    .verify-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #34d399;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .verify-bar.show {
+      display: flex;
+    }
+
+    /* Main Button */
+    .btn {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border-line);
-      border-radius: 12px;
-      font-size: 13px;
-      color: #e2ede8;
-      font-weight: 500;
-    }
-
-    .creed-icon {
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-
-    .seal-footer {
-      font-size: 10.5px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #546e62;
-      margin-bottom: 8px;
-    }
-
-    /* Floating Bottom Bar */
-    .floating-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px)) 18px;
-      background: rgba(5, 10, 8, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border-line);
-      display: flex;
       justify-content: center;
-      z-index: 999;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #000;
+      background: linear-gradient(135deg, #DDD4FF, #FFCDDA);
+      border: none;
+      border-radius: 40px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(221, 212, 255, 0.35);
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.25s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled {
+      opacity: 0.85;
+      cursor: wait;
+    }
+    .btn.verified-btn {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.45);
     }
 
-    .bar-inner {
-      width: 100%;
-      max-width: 410px;
+    /* Spinner */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(0, 0, 0, 0.25);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .spinner.show { display: inline-block; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
-
-  <div class="main-canvas">        
-    <!-- Crest -->
-    <div class="crest-container">
-      <div class="crest-ring"></div>
-      <img 
-        src="https://d1yei2z3i6k35z.cloudfront.net/13184094/6b03fcfe555184.79880462_photo_2026-10-31_10-37-28.jpg" 
-        alt="STUMPS ~ DP" 
-        width="100" 
-        height="100" 
-        fetchpriority="high" 
-        decoding="async"
-        class="crest-img"
+  <div class="wrap">
+    <div class="logo">
+      <img
+        src="https://d1yei2z3i6k35z.cloudfront.net/13184094/6b03fcfe555184.79880462_photo_2026-10-31_10-37-28.jpg"
+        alt="STUMPS ~"
+        width="130"
+        height="130"
+        fetchpriority="high"
       >
     </div>
 
-    <!-- Status & Title -->
-    <div class="status-pill">
-      <span class="live-dot"></span>
-      VIP PREDICTIONS ACTIVE
+    <div class="title">STUMPS ~</div>
+
+    <div class="desc">
+      India’s trusted <b>Cricket Prediction Telegram Channel</b> 🏏<br>
+      Get <b>Match &bull; Toss &bull; Session</b> tips with expert analysis.<br>
+      89.4% Win Rate &bull; Daily Free Signals.
     </div>
 
-    <h1>STUMPS ~</h1>
-    
-    <div class="divider">
-      <div class="divider-line"></div>
-      <div class="divider-symbol">⚡</div>
-      <div class="divider-line"></div>
+    <div class="arrow" id="arrowText">&#8659; Click the Button Below &amp; Join Now &#8659;</div>
+
+    <!-- Verified Check Bar -->
+    <div class="verify-bar" id="verifyBar">
+      <span>&#10004;</span>
+      <span>You're verified as human. Now you can join it!</span>
     </div>
 
-    <p class="narrative">
-      Premier destination for high-conviction match analysis, verified odds, and statistical insights.
-    </p>
-
-    <!-- Stats Strip -->
-    <div class="ledger-grid">
-      <div class="ledger-item">
-        <span class="ledger-num">89.4%</span>
-        <span class="ledger-label">Win Rate</span>
-      </div>
-      <div class="ledger-item">
-        <span class="ledger-num">Daily</span>
-        <span class="ledger-label">Signals</span>
-      </div>
-      <div class="ledger-item">
-        <span class="ledger-num">Free</span>
-        <span class="ledger-label">Access</span>
-      </div>
-    </div>
-
-    <!-- Primary Join Button -->
-    <div class="mid-cta-wrapper">
-      <a href="https://telegram.dog/+Nv6xuRNs9UM2NDg9" target="_blank" rel="noopener" class="cta-anchor" onclick="if(window.fbq)fbq('track','Lead');">
-        <button class="emerald-btn" type="button">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.536-.196 1.006.128.83.942z"/>
-          </svg>
-          JOIN TELEGRAM CHANNEL
-        </button>
-      </a>
-    </div>
-
-    <!-- Features -->
-    <div class="creeds">
-      <div class="creed-row">
-        <span class="creed-icon">🎯</span>
-        <span>In-depth Match Breakdowns & Previews</span>
-      </div>
-      <div class="creed-row">
-        <span class="creed-icon">📊</span>
-        <span>High-Accuracy Statistical Projections</span>
-      </div>
-      <div class="creed-row">
-        <span class="creed-icon">⚡</span>
-        <span>Instant Telegram Live Alerts & In-Play</span>
-      </div>
-    </div>
-
-    <div class="seal-footer">Join 100% free • No spam • Instant access</div>
+    <!-- Action Button -->
+    <button class="btn" id="mainBtn" type="button">
+      <span class="spinner" id="spinner"></span>
+      <span id="btnText">Join STUMPS ~ Telegram</span>
+    </button>
   </div>
 
-  <!-- Fixed Bottom Bar -->
-  <div class="floating-bar">
-    <div class="bar-inner">
-      <a href="https://telegram.dog/+Nv6xuRNs9UM2NDg9" target="_blank" rel="noopener" class="cta-anchor" onclick="if(window.fbq)fbq('track','Lead');">
-        <button class="emerald-btn" type="button">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.536-.196 1.006.128.83.942z"/>
-          </svg>
-          ENTER VIP CHANNEL
-        </button>
-      </a>
-    </div>
-  </div>
+  <script>
+    (function () {
+      const btn = document.getElementById('mainBtn');
+      const btnText = document.getElementById('btnText');
+      const spinner = document.getElementById('spinner');
+      const verifyBar = document.getElementById('verifyBar');
+      const arrowText = document.getElementById('arrowText');
 
+      const inviteHash = 'Nv6xuRNs9UM2NDg9';
+      const tgAppUrl = 'tg://join?invite=' + inviteHash;
+      const tgWebUrl = 'https://telegram.dog/+' + inviteHash;
+
+      // States: 'initial' -> 'verifying' -> 'verified'
+      let step = 'initial';
+      let pixelFired = false;
+
+      btn.addEventListener('click', function () {
+        // 1st Click: No Meta Pixel event, trigger Telegram app & start 1s verification
+        if (step === 'initial') {
+          step = 'verifying';
+          btn.disabled = true;
+          spinner.classList.add('show');
+          btnText.textContent = "Verifying you're not a robot...";
+
+          // Trigger Telegram app directly via URI scheme
+          window.location.href = tgAppUrl;
+
+          // After 1 second, show verified bar & unlock Join Now button
+          setTimeout(function () {
+            step = 'verified';
+            btn.disabled = false;
+            spinner.classList.remove('show');
+            verifyBar.classList.add('show');
+            arrowText.style.display = 'none';
+            btn.classList.add('verified-btn');
+            btnText.textContent = 'JOIN NOW';
+          }, 1000);
+
+        // 2nd Click: Verified human click -> Fire Meta Pixel 'Lead' & open Telegram
+        } else if (step === 'verified') {
+          if (!pixelFired && window.fbq) {
+            window.fbq('track', 'Lead');
+            pixelFired = true;
+          }
+          window.open(tgWebUrl, '_blank', 'noopener,noreferrer');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
