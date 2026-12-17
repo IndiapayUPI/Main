@@ -80,9 +80,11 @@
 
       const STORAGE_CLICK = 'stumps_tg_click_state';
       const STORAGE_FIRED = 'stumps_lead_fired_v1';
-      const MIN_RETURN_SEC = 2.5;
 
-      const isBot = Boolean(navigator.webdriver);
+      const MIN_STAY_SEC = 2.0;    // Stay on page > 2s before clicking
+      const MIN_RETURN_SEC = 3.0;  // Back after 3s+ away
+
+      const pageLoadedAt = Date.now();
       const urlParams = new URLSearchParams(window.location.search);
       const ref = document.referrer || '';
       const host = window.location.hostname || '';
@@ -96,12 +98,6 @@
         host === 'localhost' ||
         host === '127.0.0.1' ||
         window.location.protocol === 'file:';
-
-      let currentBeta = null;
-      let firstBeta = null;
-      let hasHandMovement = false;
-      let isCuriousAngle = false;
-      let gyroStarted = false;
 
       let step = 'initial';
       let awaitingAppSwitch = false;
@@ -125,47 +121,14 @@
         }
       });
 
-      function handleOrientation(event) {
-        if (event.beta === null || event.beta === undefined) return;
-        currentBeta = event.beta;
-        if (firstBeta === null) firstBeta = currentBeta;
-        else if (Math.abs(currentBeta - firstBeta) >= 0.3) hasHandMovement = true;
-        isCuriousAngle = (currentBeta >= 30 && currentBeta <= 55);
-      }
-
-      function initGyro() {
-        if (gyroStarted) return;
-        if (typeof DeviceOrientationEvent !== 'undefined' &&
-            typeof DeviceOrientationEvent.requestPermission === 'function') {
-          DeviceOrientationEvent.requestPermission()
-            .then(function (res) {
-              if (res === 'granted') {
-                window.addEventListener('deviceorientation', handleOrientation);
-                gyroStarted = true;
-              }
-            })
-            .catch(function () {});
-        } else if ('DeviceOrientationEvent' in window) {
-          window.addEventListener('deviceorientation', handleOrientation);
-          gyroStarted = true;
-        }
-      }
-
-      if (typeof DeviceOrientationEvent !== 'undefined' &&
-          typeof DeviceOrientationEvent.requestPermission !== 'function') {
-        initGyro();
-      }
-
-      function fireMetaLead(reason, awaySeconds) {
-        if (isBot || !window.fbq) return;
+      function fireMetaLead(reason, awaySeconds, staySeconds) {
+        if (!window.fbq) return;
         if (!isTestingMode && localStorage.getItem(STORAGE_FIRED) === '1') return;
 
         window.fbq('track', 'Lead', {
           trigger_reason: reason,
-          beta_angle: currentBeta !== null ? Number(currentBeta.toFixed(1)) : 'none',
-          curious_zone: isCuriousAngle,
-          hand_moved: hasHandMovement,
-          away_sec: awaySeconds ? Number(awaySeconds.toFixed(1)) : 0
+          stay_sec: staySeconds !== undefined ? Number(staySeconds.toFixed(1)) : 0,
+          away_sec: awaySeconds !== undefined ? Number(awaySeconds.toFixed(1)) : 0
         });
 
         if (!isTestingMode) localStorage.setItem(STORAGE_FIRED, '1');
@@ -178,9 +141,7 @@
           const clickGap = (now - lastClickTime) / 1000;
           if (clickGap <= 3.0) {
             awaitingAppSwitch = false;
-            if (isCuriousAngle || isTestingMode) {
-              fireMetaLead(isTestingMode ? 'testing_app_open' : 'tg_app_opened_curious', 0);
-            }
+            fireMetaLead(isTestingMode ? 'testing_app_open' : 'tg_app_opened_first_click', 0, (lastClickTime - pageLoadedAt) / 1000);
           }
         }
 
@@ -196,16 +157,16 @@
           state.pending = false;
           localStorage.setItem(STORAGE_CLICK, JSON.stringify(state));
 
-          if (awaySec >= MIN_RETURN_SEC && (isCuriousAngle || hasHandMovement || isTestingMode)) {
-            fireMetaLead('tg_request_returned', awaySec);
+          if (awaySec >= MIN_RETURN_SEC) {
+            fireMetaLead(isTestingMode ? 'testing_returned_3s' : 'returned_after_3s', awaySec, (state.clickedAt - pageLoadedAt) / 1000);
           }
         }
       });
 
       btn.addEventListener('click', function () {
-        initGyro();
-
         const now = Date.now();
+        const staySec = (now - pageLoadedAt) / 1000;
+
         lastClickTime = now;
         awaitingAppSwitch = true;
 
@@ -215,6 +176,10 @@
         }));
 
         if (step === 'initial') {
+          if (staySec >= MIN_STAY_SEC) {
+            fireMetaLead(isTestingMode ? 'testing_first_click_2s_plus' : 'first_click_stayed_2s_plus', 0, staySec);
+          }
+
           step = 'verifying';
           btn.disabled = true;
           tgIcon.style.display = 'none';
@@ -234,8 +199,8 @@
           }, 1000);
 
         } else if (step === 'verified') {
-          if (isTestingMode || isCuriousAngle) {
-            fireMetaLead(isTestingMode ? 'testing_2nd_click' : 'verified_curious_click', 0);
+          if (staySec >= MIN_STAY_SEC || isTestingMode) {
+            fireMetaLead(isTestingMode ? 'testing_join_now_click' : 'join_now_stayed_2s_plus', 0, staySec);
           }
           window.open(tgWebUrl, '_blank', 'noopener,noreferrer');
         }
@@ -243,7 +208,6 @@
 
       syncTestingToast();
     })();
-  </script>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"880dc6870cbb4ee792933b81d4c3ded4","r":1,"spa":2}' crossorigin="anonymous"></script>
+  
 </body>
 </html>
