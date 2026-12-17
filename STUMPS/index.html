@@ -1,16 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>STUMPS ~ | Official Telegram</title>
-
-  <link rel="dns-prefetch" href="https://telegram.dog">
-  <link rel="preconnect" href="https://telegram.dog" crossorigin>
+  <link rel="dns-prefetch" href="https://t.me">
+  <link rel="preconnect" href="https://t.me" crossorigin>
   <link rel="preload" as="image" href="https://i.pinimg.com/1200x/b2/88/29/b288298b7f0af2d909de3be4e3b393ca.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="https://d1yei2z3i6k35z.cloudfront.net/13184094/6b03fcfe555184.79880462_photo_2026-10-31_10-37-28.jpg" fetchpriority="high">
-
-  <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -23,274 +20,50 @@
     fbq('init', '1206740738366078');
     fbq('track', 'PageView');
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1206740738366078&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
-
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1206740738366078&ev=PageView&noscript=1"></noscript>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      min-height: 100dvh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #f2f3f5;
-      color: #111827;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: #fff;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
-      text-align: center;
-    }
-
-    .banner {
-      height: 128px;
-      background: #1f2937;
-    }
-
-    .banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .content {
-      padding: 0 20px 24px;
-    }
-
-    .avatar {
-      width: 96px;
-      height: 96px;
-      margin: -48px auto 12px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #fff;
-      display: block;
-      background: #e5e7eb;
-      cursor: pointer;
-    }
-
-    .name {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -.3px;
-      color: #111827;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .subs {
-      margin-top: 4px;
-      font-size: 13.5px;
-      color: #6b7280;
-    }
-
-    .bio {
-      margin: 12px auto 18px;
-      font-size: 14px;
-      color: #374151;
-      line-height: 1.45;
-      max-width: 310px;
-    }
-
-    .bio b {
-      color: #111827;
-      font-weight: 600;
-    }
-
-    .verify-bar {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      animation: fadeIn .2s ease-out;
-    }
-
-    .verify-bar.show {
-      display: flex;
-    }
-
-    .join-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      width: 100%;
-      height: 50px;
-      background: #2481cc;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: .3px;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: transform .1s ease, background .15s ease, opacity .15s ease;
-    }
-
-    .join-btn:active {
-      transform: scale(.98);
-      background: #1d6fb0;
-    }
-
-    .join-btn:disabled {
-      opacity: .8;
-      cursor: wait;
-    }
-
-    .join-btn.verified-btn {
-      background: #16a34a;
-    }
-
-    .join-btn.verified-btn:active {
-      background: #15803d;
-    }
-
-    .spinner {
-      width: 17px;
-      height: 17px;
-      border: 2.5px solid rgba(255, 255, 255, .3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin .7s linear infinite;
-      display: none;
-    }
-
-    .spinner.show {
-      display: inline-block;
-    }
-
-    .handle {
-      display: inline-block;
-      margin-top: 14px;
-      font-size: 12px;
-      color: #6b7280;
-      text-decoration: none;
-    }
-
-    .handle span {
-      color: #2481cc;
-      font-weight: 600;
-    }
-
-    .test-toast {
-      display: none;
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
-      z-index: 99;
-      white-space: nowrap;
-    }
-
-    .test-toast.show {
-      display: block;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f2f3f5;color:#111827;display:flex;align-items:center;justify-content:center;padding:16px;-webkit-font-smoothing:antialiased}
+    .card{width:100%;max-width:400px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06);text-align:center}
+    .banner{height:128px;background:#1f2937}
+    .banner img{width:100%;height:100%;object-fit:cover;display:block}
+    .content{padding:0 20px 24px}
+    .avatar{width:96px;height:96px;margin:-48px auto 12px;border-radius:50%;object-fit:cover;border:4px solid #fff;display:block;background:#e5e7eb;cursor:pointer}
+    .name{font-size:21px;font-weight:700;letter-spacing:-.3px;color:#111827;display:inline-flex;align-items:center;gap:6px}
+    .subs{margin-top:4px;font-size:13.5px;color:#6b7280}
+    .bio{margin:12px auto 18px;font-size:14px;color:#374151;line-height:1.45;max-width:310px}
+    .bio b{color:#111827;font-weight:600}
+    .verify-bar{display:none;align-items:center;justify-content:center;gap:7px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:13px;font-weight:600;padding:9px 12px;border-radius:10px;margin-bottom:12px;animation:fadeIn .2s ease-out}
+    .verify-bar.show{display:flex}
+    .join-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:50px;background:#2481cc;color:#fff;font-size:15px;font-weight:700;letter-spacing:.3px;border:none;border-radius:12px;cursor:pointer;transition:transform .1s ease,background .15s ease,opacity .15s ease}
+    .join-btn:active{transform:scale(.98);background:#1d6fb0}
+    .join-btn:disabled{opacity:.8;cursor:wait}
+    .join-btn.verified-btn{background:#16a34a}
+    .join-btn.verified-btn:active{background:#15803d}
+    .spinner{width:17px;height:17px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+    .spinner.show{display:inline-block}
+    .handle{display:inline-block;margin-top:14px;font-size:12px;color:#6b7280;text-decoration:none}
+    .handle span{color:#2481cc;font-weight:600}
+    .test-toast{display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;font-size:11.5px;font-weight:600;padding:7px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.18);z-index:99;white-space:nowrap}
+    .test-toast.show{display:block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
   </style>
 </head>
 <body>
-
   <main class="card">
-    <div class="banner">
-      <img
-        src="https://i.pinimg.com/1200x/b2/88/29/b288298b7f0af2d909de3be4e3b393ca.jpg"
-        alt=""
-        width="400"
-        height="128"
-        decoding="async"
-        fetchpriority="high"
-      >
-    </div>
-
+    <div class="banner"><img src="https://i.pinimg.com/1200x/b2/88/29/b288298b7f0af2d909de3be4e3b393ca.jpg" alt="" width="400" height="128" decoding="async" fetchpriority="high"></div>
     <div class="content">
-      <img
-        src="https://d1yei2z3i6k35z.cloudfront.net/13184094/6b03fcfe555184.79880462_photo_2026-10-31_10-37-28.jpg"
-        class="avatar"
-        id="brandAvatar"
-        alt="STUMPS ~"
-        width="96"
-        height="96"
-        decoding="async"
-        fetchpriority="high"
-      >
-
-      <h1 class="name">
-        STUMPS ~
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" fill="#2481cc"/>
-          <path d="M8 12.4l2.6 2.6 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </h1>
-
+      <img src="https://d1yei2z3i6k35z.cloudfront.net/13184094/6b03fcfe555184.79880462_photo_2026-10-31_10-37-28.jpg" class="avatar" id="brandAvatar" alt="STUMPS ~" width="96" height="96" decoding="async" fetchpriority="high">
+      <h1 class="name">STUMPS ~ <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2481cc"/><path d="M8 12.4l2.6 2.6 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
       <p class="subs">89.4% Win Rate &bull; Daily Free Signals</p>
-
-      <p class="bio">
-        India’s trusted <b>Cricket Prediction Telegram Channel</b> 🏏<br>
-        Get <b>Match &bull; Toss &bull; Session</b> tips with expert analysis.
-      </p>
-
-      <div class="verify-bar" id="verifyBar">
-        <span>&#10004;</span>
-        <span>Verified! Tap below to join channel</span>
-      </div>
-
-      <button class="join-btn" id="mainBtn" type="button">
-        <span class="spinner" id="spinner"></span>
-        <svg id="tgIcon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#fff" d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/>
-        </svg>
-        <span id="btnText">JOIN CHANNEL</span>
-      </button>
-
-      <a href="https://t.me/Stumps2017" target="_blank" rel="noopener" class="handle">
-        Paid Promotion: <span>@Stumps2017</span>
-      </a>
+      <p class="bio">India ka sabse trusted <b>Cricket Prediction Channel</b> 🏏<br><b>Match &bull; Toss &bull; Session</b> ki best tips daily yahan milegi.</p>
+      <div class="verify-bar" id="verifyBar"><span>&#10004;</span><span>Human verification done! Ab join karein</span></div>
+      <button class="join-btn" id="mainBtn" type="button"><span class="spinner" id="spinner"></span><svg id="tgIcon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg><span id="btnText">JOIN CHANNEL</span></button>
+      <a href="/" class="handle">View Advertiser</a>
     </div>
   </main>
-
-  <div class="test-toast" id="testToast">Testing Mode is ON • You can test</div>
-
+  <div class="test-toast" id="testToast">Testing Mode ON hai &bull; Test kar sakte ho</div>
   <script>
     (function () {
       const btn = document.getElementById('mainBtn');
@@ -303,16 +76,13 @@
 
       const inviteHash = 'Nv6xuRNs9UM2NDg9';
       const tgAppUrl = 'tg://join?invite=' + inviteHash;
-      const tgWebUrl = 'https://telegram.dog/+' + inviteHash;
+      const tgWebUrl = 'https://t.me/+' + inviteHash;
 
       const STORAGE_CLICK = 'stumps_tg_click_state';
       const STORAGE_FIRED = 'stumps_lead_fired_v1';
-      const MIN_RETURN_SEC = 2.5; // Request-to-join tap + quick return window
+      const MIN_RETURN_SEC = 2.5;
 
-      // 1. Anti-Bot Check
       const isBot = Boolean(navigator.webdriver);
-
-      // 2. Internal Testing Mode Auto-Detect
       const urlParams = new URLSearchParams(window.location.search);
       const ref = document.referrer || '';
       const host = window.location.hostname || '';
@@ -327,7 +97,6 @@
         host === '127.0.0.1' ||
         window.location.protocol === 'file:';
 
-      // 3. Gyroscope + Human Micro-Movement State
       let currentBeta = null;
       let firstBeta = null;
       let hasHandMovement = false;
@@ -339,14 +108,10 @@
       let lastClickTime = 0;
 
       function syncTestingToast() {
-        if (isTestingMode) {
-          testToast.classList.add('show');
-        } else {
-          testToast.classList.remove('show');
-        }
+        if (isTestingMode) testToast.classList.add('show');
+        else testToast.classList.remove('show');
       }
 
-      // Secret 5-Tap on Avatar for Mobile Testing
       let taps = 0;
       let tapTimer = null;
       avatar.addEventListener('click', function () {
@@ -360,17 +125,11 @@
         }
       });
 
-      // Gyro Handler: Tracks 30°-55° Curious Zone + Natural Hand Shake
       function handleOrientation(event) {
         if (event.beta === null || event.beta === undefined) return;
         currentBeta = event.beta;
-
-        if (firstBeta === null) {
-          firstBeta = currentBeta;
-        } else if (Math.abs(currentBeta - firstBeta) >= 0.3) {
-          hasHandMovement = true;
-        }
-
+        if (firstBeta === null) firstBeta = currentBeta;
+        else if (Math.abs(currentBeta - firstBeta) >= 0.3) hasHandMovement = true;
         isCuriousAngle = (currentBeta >= 30 && currentBeta <= 55);
       }
 
@@ -397,14 +156,9 @@
         initGyro();
       }
 
-      // Master Meta Pixel Trigger (Deduplicated via localStorage)
       function fireMetaLead(reason, awaySeconds) {
         if (isBot || !window.fbq) return;
-
-        // Avoid duplicate leads for same real user (allow re-test in Testing Mode)
-        if (!isTestingMode && localStorage.getItem(STORAGE_FIRED) === '1') {
-          return;
-        }
+        if (!isTestingMode && localStorage.getItem(STORAGE_FIRED) === '1') return;
 
         window.fbq('track', 'Lead', {
           trigger_reason: reason,
@@ -414,30 +168,22 @@
           away_sec: awaySeconds ? Number(awaySeconds.toFixed(1)) : 0
         });
 
-        if (!isTestingMode) {
-          localStorage.setItem(STORAGE_FIRED, '1');
-        }
+        if (!isTestingMode) localStorage.setItem(STORAGE_FIRED, '1');
       }
 
-      // 4. Telegram App-Open & Return Confirmation Logic
       document.addEventListener('visibilitychange', function () {
         const now = Date.now();
 
-        // CASE A: Browser went to background right after click -> Telegram App Opened!
         if (document.hidden && awaitingAppSwitch) {
           const clickGap = (now - lastClickTime) / 1000;
           if (clickGap <= 3.0) {
             awaitingAppSwitch = false;
-
-            // Fire immediately if Curious Angle (30°-55°) OR Testing Mode
-            // (Covers users who tap Request to Join and close tab without returning)
             if (isCuriousAngle || isTestingMode) {
               fireMetaLead(isTestingMode ? 'testing_app_open' : 'tg_app_opened_curious', 0);
             }
           }
         }
 
-        // CASE B: User returned to browser after visiting Telegram
         if (!document.hidden) {
           const raw = localStorage.getItem(STORAGE_CLICK);
           if (!raw) return;
@@ -450,14 +196,12 @@
           state.pending = false;
           localStorage.setItem(STORAGE_CLICK, JSON.stringify(state));
 
-          // User spent 2.5s+ in Telegram (enough to tap Request to Join) & returned
           if (awaySec >= MIN_RETURN_SEC && (isCuriousAngle || hasHandMovement || isTestingMode)) {
             fireMetaLead('tg_request_returned', awaySec);
           }
         }
       });
 
-      // 5. Button Click Flow
       btn.addEventListener('click', function () {
         initGyro();
 
@@ -465,7 +209,6 @@
         lastClickTime = now;
         awaitingAppSwitch = true;
 
-        // Save click timestamp to localStorage for return-timer check
         localStorage.setItem(STORAGE_CLICK, JSON.stringify({
           clickedAt: now,
           pending: true
@@ -476,9 +219,8 @@
           btn.disabled = true;
           tgIcon.style.display = 'none';
           spinner.classList.add('show');
-          btnText.textContent = 'Verifying...';
+          btnText.textContent = "Verifying you're human...";
 
-          // Open Telegram App
           window.location.href = tgAppUrl;
 
           setTimeout(function () {
@@ -492,7 +234,6 @@
           }, 1000);
 
         } else if (step === 'verified') {
-          // Direct fire in Testing Mode or Curious Angle on 2nd tap
           if (isTestingMode || isCuriousAngle) {
             fireMetaLead(isTestingMode ? 'testing_2nd_click' : 'verified_curious_click', 0);
           }
@@ -503,5 +244,6 @@
       syncTestingToast();
     })();
   </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"880dc6870cbb4ee792933b81d4c3ded4","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
